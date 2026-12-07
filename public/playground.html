@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Playground do lgpd-mcp — servidor MCP de LGPD: artigos, prazos, direitos, sanções e bases legais com fonte e data em cada resposta.">
+<title>lgpd-mcp — Playground · LGPD para agentes de IA Aplicada</title>
+<link rel="stylesheet" href="/playground.css">
+</head>
+<body>
+  <div class="topo-aviso" role="note">
+    <strong>Dados de referência, não consultoria jurídica.</strong>
+    <span>Confirme com um advogado ou com o encarregado de dados (DPO) antes de qualquer decisão.</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-fio"></div>
+    <div class="hero-selo" aria-hidden="true">
+      <span class="selo-anverso">LGPD</span>
+      <span class="selo-reverso">13.709/2018</span>
+    </div>
+    <p class="hero-kicker">Servidor MCP · Lei nº 13.709/2018 · ANPD agência reguladora desde 2026</p>
+    <h1>LGPD para<br>agentes de <em>IA Aplicada</em></h1>
+    <p class="hero-sub">O agente responde sobre a lei com dado certo e citado — artigo, prazo, direito, sanção e base legal, sempre com <strong>fonte</strong> e <strong>data</strong>. Uma resposta errada sobre LGPD vira decisão errada — e multa de até <strong>R$ 50 milhões por infração</strong>.</p>
+    <div class="hero-dados" id="hero-dados">
+      <div class="hero-dado"><span class="hero-dado-numero" id="dado-artigos">—</span><span class="hero-dado-rotulo">artigos catalogados</span></div>
+      <div class="hero-dado"><span class="hero-dado-numero" id="dado-prazos">—</span><span class="hero-dado-rotulo">prazos legais</span></div>
+      <div class="hero-dado"><span class="hero-dado-numero" id="dado-direitos">9</span><span class="hero-dado-rotulo">direitos do titular</span></div>
+      <div class="hero-dado"><span class="hero-dado-numero">R$ 50 mi</span><span class="hero-dado-rotulo">teto da multa / infração</span></div>
+    </div>
+    <p class="hero-versao" id="hero-versao">carregando versão dos dados…</p>
+    <div class="hero-acoes">
+      <a class="botao botao-primario" href="#testador">Testar as 6 tools</a>
+      <a class="botao botao-secundario" href="#linha-do-tempo">Ver a linha do tempo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao" id="ferramentas" aria-labelledby="titulo-ferramentas">
+      <div class="secao-cabecalho">
+        <p class="secao-kicker">As ferramentas</p>
+        <h2 id="titulo-ferramentas">Seis tools, uma fonte por resposta</h2>
+        <p class="secao-sub">Clique num cartão para abrir o testador com aquela tool. Tudo é somente leitura: nenhuma tool escreve, executa ou guarda nada.</p>
+      </div>
+      <div class="grade-ferramentas" id="grade-ferramentas" role="list"></div>
+    </section>
+
+    <section class="secao testador" id="testador" aria-labelledby="titulo-testador">
+      <div class="secao-cabecalho">
+        <p class="secao-kicker">Testador</p>
+        <h2 id="titulo-testador">Chame a tool e veja a resposta</h2>
+        <p class="secao-sub">A resposta vem dos mesmos handlers do servidor MCP — a mesma validação, o mesmo rate limiting, a mesma fonte e data.</p>
+      </div>
+      <div class="testador-grade">
+        <form class="testador-form" id="form-testador">
+          <label class="campo">
+            <span class="campo-rotulo">Tool</span>
+            <select id="select-tool" name="tool"></select>
+          </label>
+          <div id="campos-dinamicos"></div>
+          <button class="botao botao-primario botao-grande" type="submit" id="botao-chamar">Chamar a tool</button>
+          <p class="testador-exemplos" id="exemplos">Exemplos: <button type="button" data-exemplo="artigo-52">art. 52</button> · <button type="button" data-exemplo="prazo-incidente">prazo de incidente</button> · <button type="button" data-exemplo="direito-portabilidade">portabilidade</button></p>
+        </form>
+        <div class="testador-resultado" aria-live="polite">
+          <div class="resultado-cabecalho">
+            <h3>Resposta</h3>
+            <span class="resultado-status" id="resultado-status">aguardando chamada</span>
+          </div>
+          <div class="resultado-fonte" id="resultado-fonte" hidden>
+            <span class="resultado-fonte-rotulo">Fonte</span>
+            <span id="resultado-fonte-texto"></span>
+            <span class="resultado-fonte-rotulo">Atualizado em</span>
+            <span id="resultado-fonte-data"></span>
+          </div>
+          <pre class="resultado-json" id="resultado-json">Escolha uma tool, preencha os argumentos e clique em “Chamar a tool”. A resposta aparece aqui, com fonte e data destacadas acima.</pre>
+          <div class="carimbo" id="carimbo" hidden aria-hidden="true">Fonte e data<br>verificadas</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="linha-do-tempo" aria-labelledby="titulo-tempo">
+      <div class="secao-cabecalho">
+        <p class="secao-kicker">2018 — 2026</p>
+        <h2 id="titulo-tempo">A linha do tempo da LGPD e da ANPD</h2>
+        <p class="secao-sub">Da sanção da lei à ANPD como agência reguladora. Arraste para os lados para percorrer os marcos.</p>
+      </div>
+      <div class="trilho" id="trilho-tempo" tabindex="0" aria-label="Linha do tempo da LGPD e da ANPD"></div>
+    </section>
+
+    <section class="secao sancoes" id="sancoes" aria-labelledby="titulo-sancoes">
+      <div class="secao-cabecalho">
+        <p class="secao-kicker">Art. 52 · Resolução CD/ANPD nº 4/2023</p>
+        <h2 id="titulo-sancoes">O que uma resposta errada pode custar</h2>
+        <p class="secao-sub">Multa simples de até 2% do faturamento, limitada a R$ 50 milhões <strong>por infração</strong>. O teto é por infração — uma decisão com várias infrações soma mais.</p>
+      </div>
+      <div class="medidor" role="img" aria-label="Medidor da multa: teto de 50 milhões de reais por infração; caso TikTok, 153,7 milhões por cinco violações">
+        <div class="medidor-barra">
+          <div class="medidor-preenchimento" id="medidor-preenchimento"></div>
+          <span class="medidor-marca medidor-marca-50">R$ 50 mi · teto por infração</span>
+        </div>
+        <div class="medidor-legendas">
+          <span>Advertência — R$ 0</span>
+          <span class="medidor-caso">TikTok, ago/2026: R$ 153,7 mi por 5 violações</span>
+          <span>R$ 50 mi por infração</span>
+        </div>
+      </div>
+      <div class="sancoes-lista" id="sancoes-lista"></div>
+    </section>
+
+    <section class="secao como-usar" aria-labelledby="titulo-como-usar">
+      <div class="secao-cabecalho">
+        <p class="secao-kicker">No seu agente</p>
+        <h2 id="titulo-como-usar">Como ligar o servidor ao seu cliente MCP</h2>
+      </div>
+      <div class="como-usar-grade">
+        <div class="como-usar-card">
+          <h3>stdio (local)</h3>
+          <p>O cliente inicia o processo e fala JSON-RPC por stdin/stdout. É o modo padrão.</p>
+          <pre><code>{
+  "mcpServers": {
+    "lgpd-mcp": {
+      "command": "node",
+      "args": ["dist/stdio.js"],
+      "cwd": "/caminho/para/lgpd-mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="como-usar-card">
+          <h3>HTTP streamable (remoto)</h3>
+          <p>Para clientes remotos. O servidor escuta em 127.0.0.1 por padrão — não exponha na internet sem autenticação.</p>
+          <pre><code>npm run start:http
+# MCP em http://127.0.0.1:3000/mcp
+# playground em http://127.0.0.1:3000/</code></pre>
+        </div>
+        <div class="como-usar-card">
+          <h3>Dados versionados</h3>
+          <p>Toda a lei vive em <code>data/lgpd.json</code>, validado com Zod na partida. Para atualizar: edite o JSON, suba <code>meta.versao</code> e rode <code>npm run data:check</code> e <code>npm test</code>.</p>
+          <pre><code>npm run data:check
+npm test</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>lgpd-mcp</strong> — servidor MCP de LGPD com fonte e data em cada resposta.</p>
+    <p>Dados de referência, não consultoria jurídica. Confirme com um advogado ou com o encarregado de dados (DPO) antes de qualquer decisão. Lei nº 13.709/2018 (LGPD), com as alterações da Lei nº 15.352/2026. Código aberto sob licença MIT.</p>
+    <p class="rodape-fonte" id="rodape-fonte"></p>
+  </footer>
+
+  <script src="/playground.js"></script>
+</body>
+</html>
