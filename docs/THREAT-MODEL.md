@@ -42,7 +42,7 @@ Somente leitura · sem segredo · sem persistência de usuário · validação Z
 |---|---|---|---|---|
 | A2 — picomatch@4.0.7 (GHSA-fc5q-39xc-vjpf, HIGH, ReDoS) | Advisory **retirado** pelo GitHub em 18/11/2026 (`withdrawn_at`); não é vulnerabilidade viva. Dependência transitória **dev-only** (vitest), não vai para o servidor em produção. | Nenhum risco real: advisory retirado + dev-only + sem uso em runtime. | Publicação de novo advisory válido para o picomatch, ou lançamento de versão com correção. | 2027-01-07 (revisão mensal dos dados) |
 | A7 — HSTS ausente no HTTP local | O servidor HTTP é loopback sem TLS por desenho (uso local). HSTS só faz sentido com HTTPS. | Nenhum: não há tráfego TLS para proteger; expor o servidor exige TLS + auth (evolução documentada). | Quando o transporte HTTP ganhar TLS/auth. | Sem prazo fixo (evolução futura) |
-| A19 — code scanning (SARIF) | O SARIF do Semgrep é enviado ao code scanning (job `semgrep` com `upload-sarif`). Verificação pós-push: se o endpoint de code scanning retornar 404, registrar aqui como decisão CI-only. | Baixo: o Semgrep bloqueante já roda no CI; o SARIF é a visibilidade na aba Security. | Primeiro push: conferir `code-scanning/alerts`. | 2026-12-08 |
+| A19 — code scanning (SARIF) | Verificado em 2026-12-07: `code-scanning/alerts?state=open` retorna `[]` (análise recebida, 0 alertas abertos). Exceção encerrada — item conforme. | — | — | — |
 
 ## Auditoria (baseline §4)
 
@@ -59,22 +59,22 @@ Somente leitura · sem segredo · sem persistência de usuário · validação Z
 | A1 Gitleaks (histórico completo) | ✅ PASSA | job `gitleaks` no CI, `fetch-depth: 0`, sem `continue-on-error` |
 | A2 npm audit + Trivy (HIGH/CRITICAL bloqueiam) | ✅ PASSA* | jobs `audit` e `trivy` no CI; *exceção picomatch retirada registrada acima |
 | A3 Semgrep (ERROR bloqueia) | ✅ PASSA | job `semgrep` no CI (`--severity ERROR --error`) |
-| A4 Dependabot alerts + security updates | ⏳ VERIFICAR PÓS-PUSH | habilitar via API (`github_security.py`); `dependabot.yml` presente |
-| A5 Secret scanning + push protection | ⏳ VERIFICAR PÓS-PUSH | habilitar via API (`github_security.py`) |
+| A4 Dependabot alerts + security updates | ✅ PASSA | habilitado via API em 2026-12-07 (alerts 200, 0 abertos; security updates `enabled`); `dependabot.yml` presente; Dependabot já abriu PRs de update |
+| A5 Secret scanning + push protection | ✅ PASSA | habilitado via API em 2026-12-07 (`secret_scanning=enabled`, `push_protection=enabled`, verificado) |
 | A6 HTTPS em tudo | ✅ PASSA | nenhuma URL `http://` fora localhost no código/docs |
 | A7 Security headers | ✅ PASSA | headers em toda resposta HTTP + CSP sem `unsafe-inline`/`unsafe-eval`; HSTS N/A (loopback, registrado) |
 | A8 Erro sem vazar informação | ✅ PASSA | `tool-handler.ts` (erro genérico) + testes em `adversario.test.ts` |
 | A9 Validação de entrada | ✅ PASSA | Zod em cada tool + `/api/call`; testes adversários |
 | A10 Resiliência a dado ruim | ✅ PASSA | falha rápida no JSON inválido; erro estruturado em todo filtro sem resultado |
 | A11 Logs sem dados sensíveis | ✅ PASSA | log só com nome da tool e status |
-| A12 CI verde no main | ⏳ VERIFICAR PÓS-PUSH | conferir o run do CI após o push inicial |
+| A12 CI verde no main | ✅ PASSA | run 47805595903 (commit 4e7f021) — `completed / success`, 5 jobs verdes (o 1º run falhou por ordem build/teste no CI; corrigido no commit 4e7f021) |
 | A13 README + SECURITY.md | ✅ PASSA | ambos na raiz; SECURITY.md com canal de reporte |
 | A14 Nada EOL sem plano | ✅ PASSA | Node 20 (LTS), TS 5.9, Vitest 4 — nada EOL |
-| A15 Branch protection no main | ⏳ VERIFICAR PÓS-PUSH | ativar após o push (só status checks, sem PR obrigatório) |
+| A15 Branch protection no main | ✅ PASSA | ativa via API em 2026-12-07: 5 status checks obrigatórios (strict), sem PR obrigatório, `enforce_admins=false` |
 | A16 Dependency review em PRs | ✅ PASSA | job `dependency-review` no CI (`fail-on-severity: high`) |
 | A17 Actions fixadas por SHA | ✅ PASSA | todas as Actions por SHA completo |
 | A18 OSSF Scorecard | ⚠️ P2 — sem workflow | Scorecard não configurado nesta v1; registrar como melhoria (não bloqueia) |
-| A19 SARIF + CodeQL estendido | ✅ PASSA | SARIF do Semgrep enviado (`upload-sarif`); verificação pós-push registrada |
+| A19 SARIF + CodeQL estendido | ✅ PASSA | SARIF do Semgrep enviado (`upload-sarif`); `code-scanning/alerts?state=open` retorna `[]` em 2026-12-07 (análise recebida, 0 alertas abertos) |
 | A20 Timeout e limite de payload | ✅ PASSA | timeout 30 s; payload 1 MB (413); teto de resposta 256 KB; testes em `http.test.ts` |
 | A21 Teste adversário com IA Aplicada | ✅ PASSA | `src/__tests__/adversario.test.ts` (vetores: injeção, tipo errado, string gigante, traversal, XSS) |
 | A22 Resiliência e previsibilidade | ✅ PASSA | erro estruturado consistente; sem estado (idempotente por desenho); degradação graciosa |
