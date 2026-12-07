@@ -44,7 +44,7 @@ Um agente treinado com dados de 2025 não sabe nada disso. Este servidor é a fo
 - **Somente leitura:** nenhuma tool escreve, deleta, executa ou guarda nada. Não há banco, não há segredo, não há rede (os dados são locais).
 - **Dados versionados:** `data/lgpd.json` é a única fonte de verdade. O servidor valida o JSON com Zod na partida e **não sobe** se ele estiver inválido.
 - **Transportes:** `stdio` (padrão, local) e `HTTP streamable` (`/mcp`), com playground em `/`.
-- **Segurança:** validação de entrada em cada tool (Zod), rate limiting por tool (120/min) e por IP, teto de resposta (256 KB), erro sem vazar informação, CORS restrito a localhost, security headers em toda resposta HTTP. Ver [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md) e [`SECURITY.md`](SECURITY.md).
+- **Segurança:** validação de entrada em cada tool (Zod), rate limiting por tool (120/min) e por IP, teto de resposta (256 KB), marcação de saída contra prompt injection, erro sem vazar informação, CORS restrito a localhost, security headers em toda resposta HTTP. Ver [`THREAT-MODEL.md`](THREAT-MODEL.md) e [`SECURITY.md`](SECURITY.md).
 
 ## Como rodar
 
@@ -159,7 +159,7 @@ Fontes canônicas para atualizar: Planalto (texto da Lei nº 13.709/2018 e da Le
 
 ## Segurança
 
-Ver [`SECURITY.md`](SECURITY.md) (como reportar vulnerabilidade) e [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md) (modelo de ameaça, controles e exceções registradas).
+Ver [`SECURITY.md`](SECURITY.md) (como reportar vulnerabilidade) e [`THREAT-MODEL.md`](THREAT-MODEL.md) (modelo de ameaça, controles e exceções registradas).
 
 Resumo: somente leitura; nenhum segredo no código (Gitleaks com histórico completo no CI); dependências auditadas (npm audit + Trivy, HIGH/CRITICAL bloqueiam); SAST (Semgrep, ERROR bloqueia, SARIF no code scanning); Dependabot alerts + security updates; secret scanning + push protection; branch protection no `main`.
 

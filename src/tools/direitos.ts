@@ -38,6 +38,7 @@ export const direitosOutputSchema = z.object({
   atualizado_em: z.string(),
   proxima_revisao_em: z.string(),
   aviso: z.string(),
+  marcacao_seguranca: z.string(),
 });
 
 export type DireitosInput = z.infer<typeof direitosInputSchema>;

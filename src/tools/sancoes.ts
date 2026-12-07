@@ -63,6 +63,7 @@ export const sancoesOutputSchema = z.object({
   atualizado_em: z.string(),
   proxima_revisao_em: z.string(),
   aviso: z.string(),
+  marcacao_seguranca: z.string(),
 });
 
 export type SancoesInput = z.infer<typeof sancoesInputSchema>;

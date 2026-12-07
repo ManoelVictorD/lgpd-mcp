@@ -34,7 +34,7 @@ Curto, porque o projeto é pequeno — mas o ativo aqui é sério: **a veracidad
 
 ## Controles resumidos
 
-Somente leitura · sem segredo · sem persistência de usuário · validação Zod de entrada e dos dados · rate limiting por tool e por IP · teto de resposta 256 KB · log sem argumentos · HTTP local por padrão · CORS restrito · security headers · Gitleaks + Dependabot + Semgrep + Trivy no CI · testes dourados travando os valores jurídicos.
+Somente leitura · sem segredo · sem persistência de usuário · validação Zod de entrada e dos dados · rate limiting por tool e por IP · teto de resposta 256 KB · marcação de saída contra prompt injection (M4) · log sem argumentos · HTTP local por padrão · CORS restrito · security headers · Gitleaks + Dependabot + Semgrep + Trivy no CI · testes dourados travando os valores jurídicos.
 
 ## Exceções registradas (baseline §5)
 
@@ -48,11 +48,12 @@ Somente leitura · sem segredo · sem persistência de usuário · validação Z
 
 | Quando | O quê | Evidência |
 |---|---|---|
-| A cada push/PR | CI: lint + typecheck + testes + build, npm audit, Gitleaks, Semgrep + SARIF, Trivy, dependency review | CI verde no `main` |
+| 2026-12-07 | Correção dos gaps da auditoria de baseline (regra 23) | THREAT-MODEL movido de `docs/` para a raiz; workflow Scorecard criado; SBOM CycloneDX no CI; `INCIDENT-RESPONSE.md` criado — o A26 passava falsamente via SECURITY.md (corrigido); M4 implementado de fato com marcação na saída — o PASSA anterior era falso (JSON puro sem delimitador) |
+| A cada push/PR | CI: lint + typecheck + testes + build, npm audit, Gitleaks, Semgrep + SARIF, Trivy, dependency review, Scorecard, SBOM | CI verde no `main` |
 | Antes de cada release | Checklist da categoria (seção 1 + M1–M6) + teste adversário (A21) | Este documento + `src/__tests__/adversario.test.ts` |
-| Mensal | Revisão dos dados (`meta.proxima_revisao_em` = 2027-01-07) + auditoria completa contra a baseline v2.2 | `npm run data:check` + relatório de auditoria |
+| Mensal | Revisão dos dados (`meta.proxima_revisao_em` = 2027-01-07) + auditoria completa contra a baseline v2.3 | `npm run data:check` + relatório de auditoria |
 
-### Checklist da baseline (v2.2) — aplicável a este projeto (MCP, sem dado de usuário)
+### Checklist da baseline (v2.3) — aplicável a este projeto (MCP, sem dado de usuário)
 
 | Item | Status | Evidência |
 |---|---|---|
@@ -73,15 +74,15 @@ Somente leitura · sem segredo · sem persistência de usuário · validação Z
 | A15 Branch protection no main | ✅ PASSA | ativa via API em 2026-12-07: 5 status checks obrigatórios (strict), sem PR obrigatório, `enforce_admins=false` |
 | A16 Dependency review em PRs | ✅ PASSA | job `dependency-review` no CI (`fail-on-severity: high`) |
 | A17 Actions fixadas por SHA | ✅ PASSA | todas as Actions por SHA completo |
-| A18 OSSF Scorecard | ⚠️ P2 — sem workflow | Scorecard não configurado nesta v1; registrar como melhoria (não bloqueia) |
+| A18 OSSF Scorecard | ✅ PASSA | workflow `.github/workflows/scorecard.yml` (OSSF Scorecard v2.6.0, SARIF enviado ao code scanning); run verde no `main` |
 | A19 SARIF + CodeQL estendido | ✅ PASSA | SARIF do Semgrep enviado (`upload-sarif`); `code-scanning/alerts?state=open` retorna `[]` em 2026-12-07 (análise recebida, 0 alertas abertos) |
 | A20 Timeout e limite de payload | ✅ PASSA | timeout 30 s; payload 1 MB (413); teto de resposta 256 KB; testes em `http.test.ts` |
 | A21 Teste adversário com IA Aplicada | ✅ PASSA | `src/__tests__/adversario.test.ts` (vetores: injeção, tipo errado, string gigante, traversal, XSS) |
 | A22 Resiliência e previsibilidade | ✅ PASSA | erro estruturado consistente; sem estado (idempotente por desenho); degradação graciosa |
 | A23 Permissões mínimas do CI | ✅ PASSA | `permissions: contents: read` (+ `security-events: write` só onde envia SARIF) |
 | A24 Container | N/A | sem Docker |
-| A25 SBOM + proveniência | ⚠️ P2 — sem SBOM na v1 | melhoria registrada; o lockfile versionado é o inventário de dependências |
-| A26 Plano de resposta a incidente | ✅ PASSA | SECURITY.md (quem, conter, prazo, comunicar, registrar) |
+| A25 SBOM + proveniência | ✅ PASSA | SBOM CycloneDX gerado pelo Trivy no CI (job `trivy`, `format: cyclonedx`) e publicado como artefato `sbom-<sha>` (retenção 30 dias) |
+| A26 Plano de resposta a incidente | ✅ PASSA | `INCIDENT-RESPONSE.md` na raiz (quem, conter, prazo, comunicar, registrar); `SECURITY.md` aponta para ele. Correção 2026-12-07: o PASSA anterior era falso — o SECURITY.md não continha o plano, só o canal de reporte. |
 | A27 Segurança de domínio | N/A | sem domínio próprio neste projeto |
 | A28 Monitoramento e alerta | ⚠️ P2 — sem monitoramento | projeto local, sem serviço em produção; alertas do GitHub (Dependabot/code scanning) cobrem o repo |
 | A29 PWA / service worker | N/A | sem PWA |
@@ -90,7 +91,7 @@ Somente leitura · sem segredo · sem persistência de usuário · validação Z
 | M1 Validação em cada tool | ✅ PASSA | Zod em todas as 6 tools |
 | M2 Rate limiting por tool | ✅ PASSA | 120/min por tool + 120/min por IP, 429 + Retry-After; testes |
 | M3 Teto de resposta | ✅ PASSA | 256 KB (`results.ts`); teste de teto implícito nos testes de tools |
-| M4 Sanitização contra prompt injection | ✅ PASSA | dados estáticos e revisados; saída JSON estruturada, sem HTML; descrições como dados |
+| M4 Sanitização contra prompt injection | ✅ PASSA | `marcacao_seguranca` em TODA resposta de sucesso (`src/results.ts`, `okResult`): o campo viaja no texto JSON e no `structuredContent`, validado contra o `outputSchema` de cada tool; teste em `src/__tests__/tools.test.ts` trava a presença nas 6 tools. Dados estáticos e revisados; saída JSON estruturada, sem HTML; descrições como dados. Correção 2026-12-07: o PASSA anterior era falso — o resultado era JSON puro sem delimitador. |
 | M5 CORS restrito + headers | ✅ PASSA | só localhost; origem externa → 403 (teste em `http.test.ts`) |
 | M6 Sem dado de usuário | ✅ PASSA | nenhum dado de usuário persistido; seção 2 N/A (registrado aqui) |
 | B1–B29 (back-end/dados de usuário) | N/A | sem autenticação, sem banco, sem dado de usuário — projeto na categoria "API/MCP sem dado de usuário" (baseline §3) |

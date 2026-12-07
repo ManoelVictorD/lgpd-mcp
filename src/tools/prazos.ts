@@ -46,6 +46,7 @@ export const prazosOutputSchema = z.object({
   atualizado_em: z.string(),
   proxima_revisao_em: z.string(),
   aviso: z.string(),
+  marcacao_seguranca: z.string(),
 });
 
 export type PrazosInput = z.infer<typeof prazosInputSchema>;

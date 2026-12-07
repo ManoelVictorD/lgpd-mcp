@@ -67,6 +67,7 @@ export const artigoOutputSchemaTop = z.object({
   atualizado_em: z.string(),
   proxima_revisao_em: z.string(),
   aviso: z.string(),
+  marcacao_seguranca: z.string(),
 });
 
 export type ArtigoInput = z.infer<typeof artigoInputSchema>;

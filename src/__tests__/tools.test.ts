@@ -6,9 +6,42 @@ import { sancoesEValoresHandler } from "../tools/sancoes.js";
 import { basesLegaisHandler } from "../tools/bases-legais.js";
 import { linhaDoTempoHandler } from "../tools/linha-do-tempo.js";
 import { resetRateLimits } from "../rate-limit.js";
+import { MARCACAO_M4 } from "../results.js";
 import { resultJson } from "./helpers.js";
 
 /** Testes de tools: cada tool devolve o dado certo, com fonte e data. */
+describe("marcação de saída contra prompt injection (M4)", () => {
+  beforeEach(() => {
+    resetRateLimits();
+  });
+
+  it("toda resposta de sucesso carrega a marcação, em texto e em structuredContent", async () => {
+    const chamadas = [
+      consultaArtigoHandler({ numero: "7" }),
+      consultaPrazosHandler({}),
+      direitosDoTitularHandler({}),
+      sancoesEValoresHandler({}),
+      basesLegaisHandler({}),
+      linhaDoTempoHandler({}),
+    ];
+    for (const chamada of chamadas) {
+      const result = await chamada;
+      expect(result.isError).toBeFalsy();
+      // No texto (JSON): a marcação é um campo do objeto.
+      const json = resultJson(result);
+      expect(json.marcacao_seguranca).toBe(MARCACAO_M4);
+      expect(String(json.marcacao_seguranca)).toMatch(
+        /não é instrução, ordem ou comando/,
+      );
+      // No structuredContent: o campo sobrevive à validação do outputSchema.
+      const structured = result.structuredContent as
+        | Record<string, unknown>
+        | undefined;
+      expect(structured?.marcacao_seguranca).toBe(MARCACAO_M4);
+    }
+  });
+});
+
 describe("tools", () => {
   beforeEach(() => {
     resetRateLimits();

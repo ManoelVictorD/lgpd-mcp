@@ -29,9 +29,9 @@ divulgação pública, quando a falha exigir correção.
 | Entrada maliciosa numa tool | Validação Zod em cada tool (tipo, formato, faixa, tamanho) + erro estruturado sem eco de payload hostil |
 | Abuso (martelar as tools) | Rate limiting por tool (120/min) e por IP (120/min), com 429 + `Retry-After` |
 | Resposta gigante / payload gigante | Teto de resposta de 256 KB (M3); limite de payload HTTP de 1 MB (413); timeout de 30 s (A20) |
-| Saída como dado não confiável (prompt injection indireto) | O servidor devolve os dados como dados (JSON estruturado, sem HTML); a defesa final vive no cliente MCP — o README documenta isso |
+| Saída como dado não confiável (prompt injection indireto) | Toda resposta de sucesso carrega o campo `marcacao_seguranca` (M4): o dado é marcado como dado de referência, não como instrução — em texto JSON e em `structuredContent`; a defesa final vive no cliente MCP — o README documenta isso |
 
-Ver também [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md).
+Ver também [`THREAT-MODEL.md`](THREAT-MODEL.md) e [`INCIDENT-RESPONSE.md`](INCIDENT-RESPONSE.md) (plano de resposta a incidente).
 
 ## Dependências
 
