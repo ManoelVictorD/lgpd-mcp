@@ -66,7 +66,7 @@ describe("transporte HTTP (servidor real)", () => {
     expect(html).toMatch(/LGPD para/);
     expect(html).toMatch(/confirme com um advogado/i);
     expect(html).toMatch(/R\$ 50 milhões/);
-    expect(html).not.toMatch(/<script>/);
+    expect(html).not.toMatch(/<script>/i);
   });
 
   it("/playground.js e /playground.css são servidos sem inline", async () => {
