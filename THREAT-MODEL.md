@@ -1,4 +1,3 @@
-HTTP 200 — file THREAT-MODEL.md (13642 bytes, sha 52f11844160fac078e997b94aebbf89e87270cad):
 # Modelo de ameaça — lgpd-mcp
 
 Curto, porque o projeto é pequeno — mas o ativo aqui é sério: **a veracidade do direito**. Uma tool que mente sobre a LGPD é pior que nenhuma: o agente toma decisão jurídica com dado errado e o usuário não percebe — e a multa chega a R$ 50 milhões por infração.
@@ -105,4 +104,5 @@ Somente leitura · sem segredo · sem persistência de usuário · validação Z
 | M5 CORS restrito + headers | ✅ PASSA | só localhost; origem externa → 403 (teste em `http.test.ts`) |
 | M6 Sem dado de usuário | ✅ PASSA | nenhum dado de usuário persistido; seção 2 N/A (registrado aqui) |
 | B1–B29 (back-end/dados de usuário) | N/A | sem autenticação, sem banco, sem dado de usuário — projeto na categoria "API/MCP sem dado de usuário" (baseline §3) |
+
 

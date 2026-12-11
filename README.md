@@ -1,4 +1,3 @@
-HTTP 200 — file README.md (9938 bytes, sha b17f8dbff56b415c6642151ee54d28cae1e80a37):
 # lgpd-mcp — LGPD para agentes de IA Aplicada, com fonte e data
 
 > **Dados de referência, não consultoria jurídica.** Confirme com um advogado ou com o encarregado de dados (DPO) antes de qualquer decisão.
@@ -177,4 +176,5 @@ Resumo: somente leitura; nenhum segredo no código (Gitleaks com histórico comp
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
+
 
