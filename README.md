@@ -1,3 +1,4 @@
+HTTP 200 — file README.md (9938 bytes, sha b17f8dbff56b415c6642151ee54d28cae1e80a37):
 # lgpd-mcp — LGPD para agentes de IA Aplicada, com fonte e data
 
 > **Dados de referência, não consultoria jurídica.** Confirme com um advogado ou com o encarregado de dados (DPO) antes de qualquer decisão.
@@ -163,6 +164,8 @@ Ver [`SECURITY.md`](SECURITY.md) (como reportar vulnerabilidade) e [`THREAT-MODE
 
 Resumo: somente leitura; nenhum segredo no código (Gitleaks com histórico completo no CI); dependências auditadas (npm audit + Trivy, HIGH/CRITICAL bloqueiam); SAST (Semgrep, ERROR bloqueia, SARIF no code scanning); Dependabot alerts + security updates; secret scanning + push protection; branch protection no `main`.
 
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/traffic/articles/terms/9mbco1obvqrel9wmhq1w0xjjv/submit.aspx — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
 ## Roadmap
 
 - [ ] Mais artigos catalogados (arts. 8º, 10, 15, 17, 21, 22, 26, 28, 31, 32, 40, 44, 45, 47, 49, 51, 54, 55-B a 55-L).
@@ -174,3 +177,4 @@ Resumo: somente leitura; nenhum segredo no código (Gitleaks com histórico comp
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
+
