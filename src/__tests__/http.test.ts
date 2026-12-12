@@ -1,5 +1,6 @@
 import { describe, expect, it, beforeAll, afterAll } from "vitest";
 import { spawn, type ChildProcess } from "node:child_process";
+import net from "node:net";
 
 const PORT = 3198;
 const BASE = `http://127.0.0.1:${String(PORT)}`;
@@ -211,6 +212,108 @@ describe("transporte HTTP (servidor real)", () => {
       });
       ultimo = res.status;
     }
+    expect(ultimo).toBe(429);
+  }, 60_000);
+  // --- Auditoria 12/12 (frente 3, grupo B): regressões HTTP ---
+
+  it("Origin localhost em outra porta é barrada; [::1] na porta passa", async () => {
+    const outraPorta = await fetch(`${BASE}/api/tools`, {
+      headers: { Origin: "http://localhost:9999" },
+    });
+    expect(outraPorta.status).toBe(403);
+    const ipv6 = await fetch(`${BASE}/api/tools`, {
+      headers: { Origin: `http://[::1]:${String(PORT)}` },
+    });
+    expect(ipv6.status).toBe(200);
+  });
+
+  it("Host não-local é barrado (DNS rebinding)", async () => {
+    // fetch não deixa definir Host: requisição crua via socket.
+    const status = await new Promise<string>((resolve) => {
+      const socket = net.connect(PORT, "127.0.0.1", () => {
+        socket.write(
+          "GET /api/tools HTTP/1.1\r\nHost: evil.com\r\nConnection: close\r\n\r\n",
+        );
+      });
+      let out = "";
+      socket.on("data", (d: Buffer) => { out += d.toString(); });
+      socket.on("end", () => { resolve(out.split("\r\n")[0] ?? ""); });
+      socket.on("error", () => { resolve("erro"); });
+    });
+    expect(status).toContain("403");
+  });
+
+  it("mensagem de validação zod vem em pt-BR", async () => {
+    const res = await fetch(`${BASE}/api/call`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        tool: "consulta_artigo",
+        arguments: { numero: 123 },
+      }),
+    });
+    expect(res.status).toBe(400);
+    const json = (await res.json()) as Record<string, unknown>;
+    expect(String(json.detalhe)).not.toMatch(/Invalid input/);
+    expect(String(json.detalhe)).toMatch(/esperava um texto/);
+  });
+
+  it("corpo chunked acima de 1 MB em /mcp é 413 sem travar", async () => {
+    const status = await new Promise<string>((resolve) => {
+      const socket = net.connect(PORT, "127.0.0.1", () => {
+        socket.write(
+          `POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:${String(PORT)}\r\n` +
+            "Content-Type: application/json\r\n" +
+            "Accept: application/json, text/event-stream\r\n" +
+            "Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n",
+        );
+        const chunk = "a".repeat(65536);
+        for (let i = 0; i < 32; i++) {
+          socket.write(`${chunk.length.toString(16)}\r\n${chunk}\r\n`);
+        }
+        socket.write("0\r\n\r\n");
+      });
+      let out = "";
+      socket.on("data", (d: Buffer) => { out += d.toString(); });
+      socket.on("end", () => { resolve(out.split("\r\n")[0] ?? ""); });
+      socket.on("error", () => { resolve(out.split("\r\n")[0] ?? "erro"); });
+      setTimeout(() => {
+        socket.destroy();
+        resolve(out.split("\r\n")[0] ?? "timeout");
+      }, 8000);
+    });
+    expect(status).toContain("413");
+    const health = await fetch(`${BASE}/health`);
+    expect(health.status).toBe(200);
+  }, 15_000);
+
+  it("rate limit também no /mcp: flood de initialize vira 429", async () => {
+    const init = JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-03-26",
+        capabilities: {},
+        clientInfo: { name: "teste-flood", version: "1" },
+      },
+    });
+    let ultimo = 200;
+    let viu429 = false;
+    for (let i = 0; i < 130; i++) {
+      const res = await fetch(`${BASE}/mcp`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+        },
+        body: init,
+      });
+      ultimo = res.status;
+      if (res.status === 429) viu429 = true;
+      await res.text();
+    }
+    expect(viu429).toBe(true);
     expect(ultimo).toBe(429);
   }, 60_000);
 });

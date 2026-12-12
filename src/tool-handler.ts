@@ -1,4 +1,5 @@
 import type { CallToolResult } from "@modelcontextprotocol/server";
+import "./zod-locale.js";
 import { checkRateLimit } from "./rate-limit.js";
 import { logTool } from "./log.js";
 import { errorResult, okResult } from "./results.js";

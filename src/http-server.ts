@@ -48,14 +48,18 @@ import {
  * Auth é uma evolução documentada (ver docs/architecture.md).
  *
  * Controles deste servidor (baseline, seção MCP):
- * - M5: CORS restrito — só origem local (localhost/127.0.0.1) ou
- *   ausência de Origin (curl, mesmo host); outra origem → 403.
+ * - M5: CORS restrito — só origem local (localhost/127.0.0.1/[::1])
+ *   NA PORTA deste servidor (ou ausência de Origin: curl, mesmo host);
+ *   outra origem/porta → 403. Host também é validado (DNS rebinding):
+ *   Host não-local → 403, enquanto o servidor escuta em loopback.
  * - A7: security headers em TODA resposta (CSP restritiva, sem
  *   `unsafe-inline`/`unsafe-eval`; o playground usa CSS/JS em arquivos
  *   separados, nunca inline). HSTS é N/A aqui: o servidor é HTTP em
  *   loopback, sem TLS — registrado no THREAT-MODEL.
- * - M2: rate limiting por IP e por tool (120/min) com 429 + Retry-After.
- * - A20: timeout de 30 s e limite de payload de 1 MB (413 acima disso).
+ * - M2: rate limiting por IP e por tool (120/min) com 429 + Retry-After,
+ *   inclusive no endpoint /mcp (initialize/tools/call em flood → 429).
+ * - A20: timeout de 30 s e limite de payload de 1 MB (413 acima disso),
+ *   inclusive corpo chunked sem Content-Length (maxRequestBodySize).
  * - A8: erro sem vazar informação — respostas de erro são genéricas.
  *
  * A ponte `/api/call` existe só para o playground: ela chama os MESMOS
@@ -73,11 +77,16 @@ const RATE_LIMIT_MAX = 120;
 loadData();
 
 const handler = createMcpHandler(() => createServer(), {
+  maxRequestBodySize: MAX_BODY_BYTES,
   onerror: (error) => {
     console.error(`[lgpd-mcp] erro no handler HTTP: ${error.message}`);
   },
 });
-const nodeHandler = toNodeHandler(handler);
+// Sem maxRequestBodySize aqui, corpo chunked (sem Content-Length) só
+// batia no teto de 4 MiB do SDK — acima do teto de 1 MB deste servidor.
+const nodeHandler = toNodeHandler(handler, {
+  maxRequestBodySize: MAX_BODY_BYTES,
+});
 
 const PUBLIC_DIR = new URL("../public/", import.meta.url);
 
@@ -183,7 +192,30 @@ function sendJson(
   res.end(JSON.stringify(body));
 }
 
-/** Origem permitida: ausente (curl/mesmo host) ou localhost. */
+const LOOPBACK_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+
+/** Portas de Origin aceitas além da do servidor (ex.: playground em dev
+ * servido por outra porta local): LGPD_MCP_ALLOWED_ORIGIN_PORTS=5173,8080. */
+const ALLOWED_ORIGIN_PORTS = new Set(
+  (process.env.LGPD_MCP_ALLOWED_ORIGIN_PORTS ?? "")
+    .split(",")
+    .map((p) => p.trim())
+    .filter((p) => p !== ""),
+);
+
+function isLoopbackHostPort(hostname: string, port: string): boolean {
+  return (
+    LOOPBACK_HOSTNAMES.has(hostname.toLowerCase()) &&
+    (port === "" || port === String(PORT) || ALLOWED_ORIGIN_PORTS.has(port))
+  );
+}
+
+/**
+ * Origem permitida: ausente (curl/cliente MCP nativo) ou loopback NA
+ * PORTA deste servidor. `http://localhost:9999` é outro aplicativo
+ * local qualquer — não é o playground deste servidor (auditoria 12/12).
+ * `[::1]` é loopback legítimo e passa.
+ */
 function isAllowedOrigin(req: IncomingMessage): boolean {
   const origin = req.headers.origin;
   if (origin === undefined) return true;
@@ -191,8 +223,29 @@ function isAllowedOrigin(req: IncomingMessage): boolean {
     const url = new URL(origin);
     return (
       (url.protocol === "http:" || url.protocol === "https:") &&
-      (url.hostname === "localhost" || url.hostname === "127.0.0.1")
+      url.username === "" &&
+      url.password === "" &&
+      isLoopbackHostPort(url.hostname, url.port)
     );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Host válido (proteção contra DNS rebinding): enquanto o servidor
+ * escuta em loopback, o Host tem que ser loopback na porta do servidor
+ * — `Host: evil.com` apontando para 127.0.0.1 não passa. Se o operador
+ * definiu HOST não-loopback explicitamente, ele assumiu a exposição e
+ * a checagem é desligada (documentado no README/THREAT-MODEL).
+ */
+function isAllowedHost(req: IncomingMessage): boolean {
+  if (!LOOPBACK_HOSTNAMES.has(HOST.toLowerCase())) return true;
+  const host = req.headers.host;
+  if (host === undefined || /[@/\\?#\s]/.test(host)) return false;
+  try {
+    const url = new URL(`http://${host}`);
+    return isLoopbackHostPort(url.hostname, url.port);
   } catch {
     return false;
   }
@@ -203,6 +256,12 @@ const ipCalls = new Map<string, number[]>();
 function checkIpRateLimit(ip: string, tool: string): boolean {
   const key = `${ip}:${tool}`;
   const now = Date.now();
+  // Poda ocasional: o mapa não cresce para sempre com IPs antigos.
+  if (ipCalls.size > 5000) {
+    for (const [k, v] of ipCalls) {
+      if (v.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) ipCalls.delete(k);
+    }
+  }
   const timestamps = ipCalls.get(key) ?? [];
   const recent = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
   if (recent.length >= RATE_LIMIT_MAX) {
@@ -252,8 +311,24 @@ const server = createHttpServer((req, res) => {
         sendJson(res, 403, { erro: "origem_nao_permitida" });
         return;
       }
+      if (!isAllowedHost(req)) {
+        sendJson(res, 403, { erro: "host_nao_permitido" });
+        return;
+      }
 
       if (url.pathname === "/mcp") {
+        // Rate limit também no /mcp: initialize/tools/call em flood
+        // (150 chamadas seguidas passavam sem limite — auditoria 12/12).
+        const ip = req.socket.remoteAddress ?? "desconhecido";
+        if (!checkIpRateLimit(ip, "mcp")) {
+          setSecurityHeaders(res);
+          res.writeHead(429, {
+            "content-type": "application/json",
+            "Retry-After": "60",
+          });
+          res.end(JSON.stringify({ erro: "limite_excedido" }));
+          return;
+        }
         const contentLength = Number(req.headers["content-length"] ?? 0);
         if (contentLength > MAX_BODY_BYTES) {
           sendJson(res, 413, { erro: "payload_muito_grande" });
