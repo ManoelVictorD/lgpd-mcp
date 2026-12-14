@@ -178,3 +178,6 @@ Resumo: somente leitura; nenhum segredo no código (Gitleaks com histórico comp
 MIT — ver [LICENSE](LICENSE).
 
 
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
