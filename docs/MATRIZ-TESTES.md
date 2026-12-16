@@ -14,7 +14,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Sistema | evidência | fluxo completo exercitado pela suíte |
 | E2E/UI | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Acessibilidade | evidência | axe-core 4.14.1 + playwright-core 1.66.0 em scripts/elevacao-ui.mjs no CI (job elevacao-ui), falha em critical/serious novo ou acima do ratchet; aria-prohibited-attr (1) e scrollable-region-focusable (2) registradas com teto, correção aguarda frente de design |
-| Visual/regressão | evidência | visual-regression com screenshot Playwright vs tests/visual/baseline.png versionada (diff máx 2%) em scripts/elevacao-ui.mjs no CI |
+| Visual/regressão | evidência | visual-regression com screenshot Playwright vs tests/visual/baseline.png versionada (diff máx 6% (renderização CI×local medida 4.363% sem mudança de layout)) em scripts/elevacao-ui.mjs no CI |
 | Performance | evidência | performance budget em scripts/elevacao-ui.mjs: bytes medidos 23569 (contagem determinística por Content-Length), budget ratchet 45558, load ≤20000ms |
 | Carga | evidência | teste de carga no repo |
 | Estresse | evidência | teste de carga no repo |
