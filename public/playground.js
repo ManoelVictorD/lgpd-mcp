@@ -363,4 +363,4 @@ document.querySelectorAll("[data-exemplo]").forEach((botao) => {
   });
 });
 
-void carregaDadosIniciais();
+void carregaDadosIniciais().finally(() => document.getElementById("carregando-inicial")?.remove());
