@@ -72,7 +72,7 @@
             <span class="resultado-fonte-rotulo">Atualizado em</span>
             <span id="resultado-fonte-data"></span>
           </div>
-          <pre class="resultado-json" id="resultado-json">Escolha uma tool, preencha os argumentos e clique em “Chamar a tool”. A resposta aparece aqui, com fonte e data destacadas acima.</pre>
+          <pre class="resultado-json" id="resultado-json" tabindex="0">Escolha uma tool, preencha os argumentos e clique em “Chamar a tool”. A resposta aparece aqui, com fonte e data destacadas acima.</pre>
           <div class="carimbo" id="carimbo" hidden aria-hidden="true">Fonte e data<br>verificadas</div>
         </div>
       </div>
@@ -84,7 +84,7 @@
         <h2 id="titulo-tempo">A linha do tempo da LGPD e da ANPD</h2>
         <p class="secao-sub">Da sanção da lei à ANPD como agência reguladora. Arraste para os lados para percorrer os marcos.</p>
       </div>
-      <div class="trilho" id="trilho-tempo" tabindex="0" aria-label="Linha do tempo da LGPD e da ANPD"></div>
+      <div class="trilho" id="trilho-tempo" tabindex="0" role="group" aria-label="Linha do tempo da LGPD e da ANPD"></div>
     </section>
 
     <section class="secao sancoes" id="sancoes" aria-labelledby="titulo-sancoes">
@@ -116,7 +116,7 @@
         <div class="como-usar-card">
           <h3>stdio (local)</h3>
           <p>O cliente inicia o processo e fala JSON-RPC por stdin/stdout. É o modo padrão.</p>
-          <pre><code>{
+          <pre tabindex="0"><code>{
   "mcpServers": {
     "lgpd-mcp": {
       "command": "node",
@@ -129,14 +129,14 @@
         <div class="como-usar-card">
           <h3>HTTP streamable (remoto)</h3>
           <p>Para clientes remotos. O servidor escuta em 127.0.0.1 por padrão — não exponha na internet sem autenticação.</p>
-          <pre><code>npm run start:http
+          <pre tabindex="0"><code>npm run start:http
 # MCP em http://127.0.0.1:3000/mcp
 # playground em http://127.0.0.1:3000/</code></pre>
         </div>
         <div class="como-usar-card">
           <h3>Dados versionados</h3>
           <p>Toda a lei vive em <code>data/lgpd.json</code>, validado com Zod na partida. Para atualizar: edite o JSON, suba <code>meta.versao</code> e rode <code>npm run data:check</code> e <code>npm test</code>.</p>
-          <pre><code>npm run data:check
+          <pre tabindex="0"><code>npm run data:check
 npm test</code></pre>
         </div>
       </div>
