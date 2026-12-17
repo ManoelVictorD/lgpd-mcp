@@ -52,7 +52,7 @@ Um agente treinado com dados de 2025 não sabe nada disso. Este servidor é a fo
 npm ci
 npm run build
 npm run data:check   # valida data/lgpd.json e mostra versão e revisão
-npm test             # 70 testes
+npm test             # 81 testes
 ```
 
 ### stdio (local — o modo padrão)
@@ -154,7 +154,7 @@ Fontes canônicas para atualizar: Planalto (texto da Lei nº 13.709/2018 e da Le
 - **Node 20+** + **TypeScript** (strict) — ESM puro.
 - **SDK oficial MCP** — `@modelcontextprotocol/sdk` v2 (`@modelcontextprotocol/server` + `@modelcontextprotocol/node`), o mesmo do arsenal (`modelcontextprotocol/typescript-sdk`).
 - **Zod 4** — validação de entrada (cada tool) e dos dados (`data/lgpd.json`).
-- **Vitest 4** — 70 testes (dados, tools, protocolo MCP em memória, HTTP real, adversário, dourados).
+- **Vitest 4** — 81 testes (dados, tools, protocolo MCP em memória, HTTP real, adversário, dourados).
 - **ESLint 9** (typescript-eslint, strict type-checked) + **GitHub Actions** (lint + typecheck + testes + build, Gitleaks, auditoria de dependências, Semgrep + SARIF, Trivy, dependency review; Actions fixadas por SHA).
 
 ## Segurança

@@ -26,4 +26,22 @@ Arquétipo: selo jurídico editorial — selo circular LGPD 13.709/2018, serifad
 | AUD-06 | PASSA | suíte rodada: 81/81 testes (dados validados com Zod, protocolo MCP, transporte HTTP real, adversário); fonte e data em cada resposta |
 | AUD-07 | PASSA | ponta a ponta playground→/api/call→tool coberto no teste de transporte HTTP com servidor real; fluxo de erro (payload, rate limit, CORS) testado |
 | AUD-08 | PASSA | referências aplicadas: Lei nº 13.709/2018 e resoluções ANPD como fonte primária versionada (data/lgpd.json), SDK oficial MCP, padrão fonte+data por resposta |
-| AUD-09 | NÃO PASSA — aguardando cético independente | segunda verificação por agente diferente do construtor ainda não executada nesta passada; quem corrigiu não se autoaprova |
+| AUD-09 | PASSA | cético independente tentou refutar cada PASSA AUD-01..08 com captura, axe, grep e suíte próprios — detalhe na seção AUD-09 abaixo |
+
+## AUD-09 — cético independente (segunda verificação)
+
+Independência: quem assina esta seção não construiu, não auditou (AUD-01..08) nem corrigiu este repositório nesta passada. Método: tarball do HEAD remoto baixado para diretório próprio, fonte viva conferida ANTES de ler os vereditos — captura própria desktop/tablet/mobile com console/overflow e screenshots olhados, axe próprio, grep de innerHTML e suíte rodada — e só depois confronto com cada veredito AUD-01..08. Folhas de contato desktop+mobile da passada olhadas pelo cético procurando gêmeo/arquétipo repetido não apontado: nenhum gêmeo entre os 7 nem contra o restante da folha.
+
+Tentativas de refutação:
+- AUD-01 selo jurídico editorial creme/vinho × família MCP da folha (reforma-mcp verde, mcp-guard roxo): arquétipos distintos, sem gêmeo.
+- AUD-02 captura própria 3 viewports: overflowX=0, zero sobreposição/corte; sublinhado de 'IA Aplicada' quebra em duas linhas no mobile sem cortar texto — cosmético, não defeito de layout. KPIs em '—' com aviso 'não foi possível carregar os dados do servidor local' — estado de erro explicado.
+- AUD-05 console: 404 só de /api/tools no serve estático; rota existe no http-server e é testada. innerHTML: grep próprio, nenhum.
+- AUD-04 axe próprio: 0 critical/serious; só region (moderate, best-practice).
+- AUD-06/07 suíte: `npm test` em clone limpo sem build falha (http.test sobe dist/http-server.js) — pré-requisito documentado no README (build antes do test) e no CI (build → test:coverage); após `npm run build`, 81/81 verdes, bate com o declarado. Não prospera como defeito.
+- Frescor do README: contagem declarada 70 testes contra 81 reais — defasada.
+
+Refutações que prosperaram (corrigidas na mesma passada pelo cético):
+- Frescor (melhoria): README declarava 70 testes; suíte real tem 81.
+- Correção: README: 70 → 81 testes (2 ocorrências), conferido contra a suíte rodada pelo cético.
+
+AUD-09 lgpd-mcp: PASSA — nenhum PASSA AUD-01..08 refutado; refutação de frescor corrigida e re-verificada nesta passada.
