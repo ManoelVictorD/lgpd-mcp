@@ -2,13 +2,28 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Playground do lgpd-mcp — servidor MCP de LGPD: artigos, prazos, direitos, sanções e bases legais com fonte e data em cada resposta.">
 <title>lgpd-mcp — Playground · LGPD para agentes de IA Aplicada</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/playground.css">
+<style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+img,video,canvas,svg{max-width:100%}
+@media (max-width:640px){table{display:block;overflow-x:auto}}
+</style>
+<meta property="og:title" content="lgpd-mcp — LGPD para agentes de IA Aplicada, com fonte e data">
+<meta property="og:description" content="Servidor MCP de LGPD — artigos, prazos, direitos, sanções e bases legais com fonte e data em cada resposta, para agentes de IA Aplicada brasileiros.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <div id="carregando-inicial" class="carregando-inicial" role="status" aria-busy="true"><span class="carregando-inicial-texto">Carregando…</span></div>
   <div class="topo-aviso" role="note">
     <strong>Dados de referência, não consultoria jurídica.</strong>
@@ -37,7 +52,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <section class="secao" id="ferramentas" aria-labelledby="titulo-ferramentas">
       <div class="secao-cabecalho">
         <p class="secao-kicker">As ferramentas</p>
