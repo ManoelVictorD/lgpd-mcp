@@ -8,6 +8,10 @@ O **lgpd-mcp** é um servidor MCP (Model Context Protocol) que dá ao agente a L
 
 Complementa o [brasil-mcp](https://github.com/ManoelVictorD/brasil-mcp) (dados públicos brasileiros) e o [reforma-mcp](https://github.com/ManoelVictorD/reforma-mcp) (reforma tributária) — não compete com eles.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## As 6 tools
 
 | Tool | O que devolve |
