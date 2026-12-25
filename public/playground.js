@@ -131,7 +131,7 @@ function constroiCampos() {
       select.dataset.tipo = "string";
       const vazio = document.createElement("option");
       vazio.value = "";
-      vazio.textContent = "— qualquer —";
+      vazio.textContent = "qualquer";
       select.appendChild(vazio);
       for (const valor of valoresEnum) {
         const opcao = document.createElement("option");
@@ -229,7 +229,7 @@ async function chamaTool(tool, argumentos) {
         $("resultado-fonte-data").textContent =
           typeof resultado.atualizado_em === "string"
             ? `${resultado.atualizado_em} (dados v${String(resultado.dados_versao ?? "?")})`
-            : "—";
+            : "-";
         $("resultado-fonte").hidden = false;
         const carimbo = $("carimbo");
         carimbo.hidden = false;
@@ -286,14 +286,14 @@ async function carregaDadosIniciais() {
     ]);
 
     if (artigos.result) {
-      $("dado-artigos").textContent = String(artigos.result.total ?? "—");
+      $("dado-artigos").textContent = String(artigos.result.total ?? "-");
       $("hero-versao").textContent =
-        `Dados v${String(artigos.result.dados_versao ?? "?")} · atualizados em ${String(artigos.result.atualizado_em ?? "—")} · próxima revisão em ${String(artigos.result.proxima_revisao_em ?? "—")}`;
+        `Dados v${String(artigos.result.dados_versao ?? "?")} · atualizados em ${String(artigos.result.atualizado_em ?? "-")} · próxima revisão em ${String(artigos.result.proxima_revisao_em ?? "-")}`;
       $("rodape-fonte").textContent =
         `Fontes: ${String(artigos.result.fonte ?? "")}`;
     }
     if (prazos.result) {
-      $("dado-prazos").textContent = String(prazos.result.total ?? "—");
+      $("dado-prazos").textContent = String(prazos.result.total ?? "-");
     }
     if (sancoes.result) {
       const lista = $("sancoes-lista");
@@ -302,7 +302,7 @@ async function carregaDadosIniciais() {
         const card = document.createElement("article");
         card.className = "sancao";
         const titulo = document.createElement("h3");
-        titulo.textContent = `${String(sancao.inciso)} — ${String(sancao.nome)}`;
+        titulo.textContent = `${String(sancao.inciso)}: ${String(sancao.nome)}`;
         const descricao = document.createElement("p");
         descricao.textContent = String(sancao.descricao);
         const valor = document.createElement("span");
