@@ -118,3 +118,18 @@ Matriz disciplina × repo zerada: A/V = aplicado nesta elevação e/ou verificad
 ### Testes (matriz de camadas)
 
 Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/visual/axe/teclado/performance/carga/fuzz/mutação/property-based/segurança SAST/SCA/DAST/secret/frescor conforme superfície); camada sem superfície = N/A justificado na matriz acima. Frente adversarial por IA automatizada no CI onde há superfície de IA/MCP/RAG; sem IA = N/A por superfície inexistente. Nenhum teste pulado; ambiente ausente falha alto.
+
+## ESP-01 aplicado e verificado em 2026-12-25 (passada das 06:15, grupo E)
+
+ESP-01 produto aplicado e verificado neste commit, filho direto do HEAD
+base `4a9b705be68465670f3fb4fadbb5952f9a5be389` relido no remoto antes da edição. As sete práticas do
+catálogo ESP-01, incluindo as inserções de 19 a 25/12, estão em
+`docs/PRODUTO.md` com conteúdo específico deste produto: feature toggles
+com ciclo de vida, árvore de oportunidade e solução com North Star
+registrada sem telemetria afirmada, Kano hipotético sem amostra com as
+classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3
+ordenado, pré-mortem com dono, mapeamento de suposições com teste do
+quadrante importante sem evidência e mapa de impacto com ator, impacto,
+entregável e suposição testável. Nenhum número, usuário, métrica ou
+amostra inventado: hipótese registrada como hipótese. Vereditos
+existentes das demais disciplinas preservados sem alteração nesta passada.
