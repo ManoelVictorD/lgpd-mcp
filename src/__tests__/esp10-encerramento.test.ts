@@ -29,7 +29,9 @@ function cenario(opcoes: { fechaSozinho: boolean; comFechamentos: boolean }) {
     servidor,
     prazoMs: 50,
     processo,
-    registrar: (m) => mensagens.push(m),
+    registrar: (m) => {
+      mensagens.push(m);
+    },
   });
   return { ouvintes, processo, servidor, mensagens, encerrar };
 }
@@ -79,10 +81,15 @@ describe("ESP-10 encerramento gracioso do HTTP", () => {
     const erro = vi.spyOn(console, "error").mockImplementation(() => undefined);
     try {
       const ouvintes = new Map<string, () => void>();
-      const processo = { once: (s: string, f: () => void) => ouvintes.set(s, f), exit: vi.fn() };
+      const processo = {
+        once: (s: string, f: () => void) => {
+          ouvintes.set(s, f);
+        },
+        exit: vi.fn(),
+      };
       instalarEncerramentoGracioso({
         servidor: { close: (cb: (e?: Error) => void) => cb() },
-        processo: processo as never,
+        processo,
       });
       ouvintes.get("SIGTERM")?.();
       expect(processo.exit).toHaveBeenCalledWith(0);
