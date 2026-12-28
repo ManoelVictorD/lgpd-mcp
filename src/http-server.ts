@@ -9,6 +9,7 @@ import {
 } from "@modelcontextprotocol/node";
 import { z } from "zod";
 import { createServer } from "./server.js";
+import { instalarEncerramentoGracioso } from "./encerramento-http.js";
 import { SERVER_NAME, VERSION } from "./version.js";
 import { loadData } from "./data.js";
 import {
@@ -444,6 +445,9 @@ const server = createHttpServer((req, res) => {
 });
 
 server.timeout = 30_000;
+
+// ESP-10 (2026-12-28): drenagem de conexões em SIGTERM e SIGINT.
+instalarEncerramentoGracioso({ servidor: server });
 
 server.listen(PORT, HOST, () => {
   console.error(
