@@ -88,7 +88,11 @@ describe("ESP-10 encerramento gracioso do HTTP", () => {
         exit: vi.fn(),
       };
       instalarEncerramentoGracioso({
-        servidor: { close: (cb: (e?: Error) => void) => cb() },
+        servidor: {
+          close: (cb: (e?: Error) => void) => {
+            cb();
+          },
+        },
         processo,
       });
       ouvintes.get("SIGTERM")?.();
