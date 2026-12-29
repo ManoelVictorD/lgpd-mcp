@@ -141,3 +141,32 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `20f0d9547c6ba3ae3d2
 ## ESP-08 a ESP-14, passada de 2026-12-28, frente B
 
 Vereditos amarrados ao HEAD base `d452ce4380b92ee7d4194e21abd7d27c5ffb81b8` relido no remoto antes da edição. ESP-08 N/A nomeado: não há desktop Electron, só o molde em docs/DESKTOP.md. ESP-09 N/A nomeado: nenhum firmware ou dispositivo neste servidor de consulta jurídica. ESP-10 PASSA: drenagem de conexões do HTTP com prazo de 10 segundos, ligada no servidor e provada por teste. ESP-11 N/A nomeado após busca no código: o playground e o transporte MCP não redirecionam por parâmetro nem aceitam destino externo. ESP-12 PASSA: docs/BUILD-CONFIG.md amarrado às ferramentas reais do CI. ESP-13 PASSA: encarregado do artigo 41 indicado no PRIVACY.md a partir do fluxo de dado jurídico de referência. ESP-14 PASSA: teste de lista de verificação sobre a consulta de prazos da LGPD.
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Playground sem imagem de conteúdo |
+| ESP-16 título por vista | PASSA | Título descritivo do playground conferido |
+| ESP-17 exceção não ignorada | PASSA | Espera de fontes da QA registra aviso |
+| ESP-18 ambiente documentado | PASSA | .env.example completado, proteção já existia |
+| ESP-19 revisão de dependência | PASSA | Conferida no CI, severidade alta bloqueia |
+| ESP-20 alerta acionável | PASSA | Critério próprio no docs/SLO.md |
+| ESP-21 esquema de dados de modelo | N/A | Dado jurídico versionado, sem modelo |
+
+O playground é a única página do repositório e não carrega imagem de
+conteúdo: formulário, resposta em texto e fonte, sem elemento de
+imagem para receber srcset (ESP-15). O título dessa página já nomeia
+o playground e o assunto, LGPD para agentes, e segue como título
+único da vista única (ESP-16). A espera pelas fontes na QA visual,
+que descartava qualquer falha, agora deixa aviso nomeado no console
+da ferramenta (ESP-17). O .env.example, que já documentava porta e
+interface, foi completado com as portas de origem aceitas e as
+variáveis das ferramentas de verificação, tudo sem valor real, e a
+proteção no .gitignore já estava posta (ESP-18). Revisão de
+dependência conferida no CI: pull request apenas, SHA completo e
+bloqueio em severidade alta (ESP-19). O critério de chamado do SLO
+trata da resposta jurídica desatualizada e da origem que devia ser
+recusada (ESP-20). Quem responde é o dado versionado da lei, não um
+modelo treinado, portanto não existe esquema de treino ou de serviço
+de modelo neste repo (ESP-21).
