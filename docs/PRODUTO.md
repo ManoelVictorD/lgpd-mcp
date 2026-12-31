@@ -155,3 +155,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: a janela declarada fecha na entrega da próxima versão da base da LGPD para agentes, com data travada para quem liga o agente poder citar artigo, prazo e sanção com fonte e data sem transformar a resposta em consultoria jurídica disfarçada. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- artigo, prazo, direito do titular e base legal respondidos com fonte e data em cada resposta, porque resposta sem proveniência não pode sustentar decisão de encarregado de dados.
+- aviso explícito de que a base informa e não presta consultoria jurídica, porque sem a fronteira declarada, o agente vende certeza que a base não tem.
+- sanção e valor só com o texto vigente conferido, nunca de memória do modelo, porque número de sanção errado distorce a leitura de risco da empresa.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- linha do tempo das mudanças de artigo, prazo e sanção, porque contextualiza a resposta atual, sem impedir a consulta.
+- catálogo das ferramentas do servidor com exemplo de uso, porque facilita quem integra, embora a consulta já funcione.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- aviso quando artigo, prazo ou sanção mudar na fonte, porque mantém a base viva entre versões, entra se houver sobra.
+- registro da fonte citada em cada resposta para auditoria da equipe, porque prova o que foi citado, dispensável para responder certo.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- parecer sobre caso concreto de empresa identificada: exclusão registrada: caso concreto é trabalho de encarregado e advogado, não da base.
+- modelo de documento jurídico pronto para assinar: exclusão registrada: documento pronto sem revisão cria falsa sensação de conformidade.
+
+Se a data apertar, aviso de mudança e registro de citação cedem antes de fonte e data por resposta: escopo cede, a janela não. Item só troca de categoria com registro datado aqui, com a razão escrita ao lado.
