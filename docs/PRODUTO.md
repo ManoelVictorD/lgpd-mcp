@@ -178,3 +178,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - modelo de documento jurídico pronto para assinar: exclusão registrada: documento pronto sem revisão cria falsa sensação de conformidade.
 
 Se a data apertar, aviso de mudança e registro de citação cedem antes de fonte e data por resposta: escopo cede, a janela não. Item só troca de categoria com registro datado aqui, com a razão escrita ao lado.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| catálogo das ferramentas do servidor com exemplo de uso | 650 | 1 | 90% | 1 | 585 | quem integra erra menos quando vê a pergunta e a resposta esperadas |
+| linha do tempo das mudanças de artigo, prazo e sanção | 500 | 2 | 90% | 2 | 450 | encarregado precisa saber o que mudou, não só o texto de hoje |
+| consulta por direito do titular com prazo correspondente | 480 | 2 | 70% | 2 | 336 | direito sem prazo ao lado vira promessa vaga para o titular |
+| registro da fonte citada em cada resposta para auditoria | 350 | 2 | 80% | 2 | 280 | auditoria da equipe prova o que o agente citou e quando |
+| aviso quando artigo, prazo ou sanção mudar na fonte | 420 | 3 | 60% | 3 | 252 | base desatualizada citada com confiança é pior que silêncio |
+
+Ordenação resultante: 1º catálogo das ferramentas do servidor com exemplo de uso (585); 2º linha do tempo das mudanças de artigo, prazo e sanção (450); 3º consulta por direito do titular com prazo correspondente (336); 4º registro da fonte citada em cada resposta para auditoria (280); 5º aviso quando artigo, prazo ou sanção mudar na fonte (252). Limiar de corte deste ciclo: RICE de pelo menos 308; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: LGPD para agentes com fonte e data em cada resposta, sem artigo, prazo ou sanção citados de memória do modelo.
+Resultados-chave: (1) linha de base hoje, respostas com fonte e data entregues, sem linha do tempo de mudanças; meta, linha do tempo de artigo, prazo e sanção publicada a partir da base versionada. (2) linha de base hoje, nenhuma contagem publicada de itens do catálogo por tipo; meta, contagem publicada e 100% das respostas com fonte, data e aviso de que a base informa e não presta consultoria. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação entregues com CI verde e erro estruturado mantido para o que estiver fora do catálogo.
+KR de conformidade de cliente não entra: a base informa, e o mensurável honesto é catálogo, proveniência e entrega.
